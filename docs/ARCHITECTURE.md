@@ -41,4 +41,4 @@ Node identity, user identity and site ownership are separate concepts. A partici
 
 ## Current state
 
-The repository currently contains the pinned Telegram Desktop source and bootstrap/documentation infrastructure. The P2P node, NETMES-native messaging, distributed storage, website hosting and Telegram-service replacement are not implemented yet.
+The repository contains the pinned Telegram Desktop source, bootstrap/documentation infrastructure and an experimental Rust node at `netmes-node/`. The node currently provides persisted Ed25519 node identity, TCP/QUIC transport, Kademlia behavior, Identify, Ping and signed public Gossipsub development announcements. It is an initial connectivity prototype only. NETMES-native private messaging, offline delivery, durable distributed storage, website hosting, production NAT traversal/relay and Telegram-service replacement are not implemented yet.
