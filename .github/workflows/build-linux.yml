@@ -1,0 +1,46 @@
+name: Build NETMES for Linux
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-linux:
+    name: Build NETMES Linux client
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out NETMES and pinned upstream
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install upstream build preparation dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-jinja2
+
+      - name: Initialize and brand NETMES
+        run: bash scripts/bootstrap.sh
+
+      - name: Build Linux client
+        env:
+          TDESKTOP_API_ID: ${{ secrets.TDESKTOP_API_ID }}
+          TDESKTOP_API_HASH: ${{ secrets.TDESKTOP_API_HASH }}
+        run: bash scripts/build-linux.sh
+
+      - name: Upload Linux build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: netmes-linux-${{ github.sha }}
+          path: upstream/telegram-desktop/out/**
+          if-no-files-found: error
+          retention-days: 14
