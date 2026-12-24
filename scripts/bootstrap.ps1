@@ -15,7 +15,7 @@ Write-Host "[NETMES] Initializing official Telegram Desktop source..."
 git submodule sync --recursive
 if ($LASTEXITCODE -ne 0) { throw "git submodule sync failed." }
 
-git submodule update --init --recursive
+git submodule update --init --recursive --depth 1
 if ($LASTEXITCODE -ne 0) { throw "git submodule update failed." }
 
 $Upstream = Join-Path $Root "upstream/telegram-desktop"
