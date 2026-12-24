@@ -8,11 +8,14 @@ This roadmap separates verified bootstrap work from future implementation. A che
 - [x] Record the upstream GPL-3.0 license and OpenSSL exception.
 - [x] Pin the upstream source as a Git submodule.
 - [x] Document architecture boundaries and licensing obligations.
+- [x] Add Linux/macOS and Windows bootstrap scripts.
+- [x] Add CI checks for submodule integrity and project documentation.
 - [ ] Clone and initialize the submodule in a build environment.
 - [ ] Verify the upstream build prerequisites and compile a clean baseline.
 
 ## Phase 1 — NETMES identity and desktop shell
-- [ ] Replace application name, display name, package identifiers and assets where legally and technically appropriate.
+- [x] Add an initial checked patch for CMake description, homepage and About dialog identity.
+- [ ] Replace remaining application name, package identifiers, icons and platform assets where legally and technically appropriate.
 - [ ] Add NETMES-specific About, version and support information.
 - [ ] Add a NETMES settings section without breaking upstream settings.
 - [ ] Add a separate NETMES configuration profile and data directory.
