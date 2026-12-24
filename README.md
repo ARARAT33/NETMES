@@ -1,25 +1,40 @@
 # NETMES
 
-NETMES is an independent messenger project built by adapting the open-source Telegram Desktop client as its initial desktop client foundation.
+**NETMES is a decentralized messenger and peer-hosted website network built from the open-source Telegram client codebase.**
 
-> **Project status:** bootstrap / upstream integration. The Telegram Desktop source is tracked as a Git submodule at `upstream/telegram-desktop`. NETMES-specific implementation work is tracked separately and will be added here incrementally.
+The product goal is to preserve Telegram's familiar client experience and messaging capabilities while replacing dependence on Telegram's centralized service infrastructure with a participant-operated peer-to-peer network. NETMES also lets participants publish and host websites through that same network.
 
-## Goals
+> **Current status:** repository bootstrap and product architecture are in progress. The pinned Telegram Desktop source is a client-code foundation, not a working NETMES network. The P2P node, distributed storage, website hosting and NETMES messaging protocol still need implementation.
 
-- Build a clearly branded NETMES desktop messenger for Windows, Linux and macOS.
-- Preserve upstream attribution and comply with the upstream GNU GPL v3 license and its OpenSSL exception.
-- Keep upstream Telegram compatibility code clearly separated from NETMES-owned features.
-- Add a NETMES service layer rather than pretending Telegram's private server implementation is available.
-- Establish reproducible builds, automated checks, security review and multilingual documentation.
+## Product principles
 
-## Source foundation
+1. **No mandatory central messaging server.** Participating devices and user-operated nodes form the network. Bootstrap peers may help new nodes discover the network, but they must not be required as permanent message or account authorities.
+2. **Telegram-derived client experience.** Reuse and adapt the open-source Telegram client UI and capabilities, subject to its license. NETMES must not depend on Telegram accounts, Telegram API credentials or Telegram servers.
+3. **One participant network.** Nodes contribute connectivity, message routing, storage, relay and optional website-hosting capacity.
+4. **Websites are first-class.** Users can publish sites into the same peer network; other participants can discover and open them through a NETMES browser/gateway.
+5. **Resilient by design.** The network should continue operating when individual peers disappear. Replication, content addressing, routing and recovery are core requirements.
+6. **Open and inspectable.** Network protocol, node software and client changes are documented and versioned.
 
-- Upstream: [Telegram Desktop](https://github.com/telegramdesktop/tdesktop)
-- Tracked revision: `ee5819bf3913f9e61cb4135c07bb37f58798711e`
-- Local submodule path: `upstream/telegram-desktop`
-- Upstream license: GNU GPL v3 with OpenSSL exception. See [LICENSE](https://github.com/telegramdesktop/tdesktop/blob/dev/LICENSE).
+## Telegram source foundation
 
-Initialize the source checkout and apply the initial NETMES identity patch:
+- Upstream client: [telegramdesktop/tdesktop](https://github.com/telegramdesktop/tdesktop)
+- Pinned source revision: `ee5819bf3913f9e61cb4135c07bb37f58798711e`
+- Local path: `upstream/telegram-desktop`
+- License: GNU GPLv3 with the OpenSSL exception; see [LICENSING](docs/LICENSING.md).
+
+The Telegram source is used as the starting client code/UI. Telegram's private server code is not part of this repository and NETMES will implement its own decentralized networking and service protocols. The goal is not to connect NETMES to Telegram's infrastructure.
+
+## Network design
+
+See:
+- [Product vision](docs/PRODUCT-VISION.md)
+- [P2P network architecture](docs/ARCHITECTURE.md)
+- [Messaging protocol](docs/NETMES-API.md)
+- [Distributed website hosting](docs/WEBSITE-HOSTING.md)
+- [Security model](docs/SECURITY-MODEL.md)
+- [Roadmap](ROADMAP.md)
+
+## Bootstrap the source
 
 ```sh
 # Linux / macOS
@@ -29,16 +44,8 @@ bash scripts/bootstrap.sh
 .\\scripts\\bootstrap.ps1
 ```
 
-The bootstrap script initializes the pinned upstream source and applies a small, checked branding patch. It does not yet produce a binary. Follow the official build guide inside `upstream/telegram-desktop`; a Telegram API ID and hash are required for the Telegram-connected client build. Keep credentials in local configuration or protected CI secrets, never in Git.
-
-For the first Linux binary build, follow [docs/BUILDING.md](docs/BUILDING.md). The manual GitHub Actions build requires the protected `TDESKTOP_API_ID` and `TDESKTOP_API_HASH` repository secrets.
-
-Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/BRANDING.md](docs/BRANDING.md), [docs/BUILDING.md](docs/BUILDING.md), [docs/NETMES-API.md](docs/NETMES-API.md), [docs/SECURITY-MODEL.md](docs/SECURITY-MODEL.md), [docs/LICENSING.md](docs/LICENSING.md), and [ROADMAP.md](ROADMAP.md) before making changes.
+This fetches the pinned Telegram Desktop source and applies the initial NETMES identity patch. It does not yet create a running decentralized network or a production NETMES app.
 
 ## Important distinction
 
-The upstream repository is a Telegram client, not a complete self-hostable Telegram server. NETMES must implement and operate its own backend if it is to become an independent messaging network. Telegram accounts and Telegram infrastructure are not silently replaced by NETMES accounts or servers.
-
-## Development
-
-The upstream build requirements and platform instructions are maintained in the submodule's README and official documentation. This bootstrap commit does not claim that a NETMES binary has already been built or tested.
+A Telegram-derived client is not itself a decentralized messenger. NETMES becomes independent only when its Telegram-specific networking/backend dependencies are replaced by the NETMES peer protocol and the participant-operated network is implemented. No Telegram API ID, Telegram account or Telegram server should be required by the finished NETMES product.

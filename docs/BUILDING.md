@@ -1,38 +1,34 @@
 # Building NETMES
 
-## Current scope
+## Current repository build status
 
-The first build target is Linux x86_64 using the official Telegram Desktop Docker build environment. Windows and macOS builds are planned after the first Linux build is validated.
+The repository currently contains the Telegram Desktop source as a pinned submodule, a small branding patch and bootstrap scripts. This is only the client-code foundation. It is not yet the finished NETMES application because the NETMES P2P network adapter and node runtime are not implemented.
 
-## Required credentials
+## Important distinction
 
-The Telegram-connected desktop client requires an API ID and API hash from Telegram's developer portal. These credentials are for connecting the client to Telegram's API; they do not create a NETMES backend or NETMES user accounts.
+The upstream Telegram Desktop project expects Telegram's own API configuration and service infrastructure. A build of unmodified upstream code is only an upstream baseline check; it is **not** a NETMES release and must not be presented as a decentralized NETMES client.
 
-Never commit credentials. For local builds, export `TDESKTOP_API_ID` and `TDESKTOP_API_HASH` in the shell. For GitHub Actions, add repository Actions secrets with those exact names.
+The finished NETMES product must not require Telegram API IDs, Telegram accounts or Telegram servers. Those dependencies must be removed/replaced as the NETMES client adapters and network runtime are implemented.
 
-## Local Linux build
-
-Requirements: Git with submodule support, Docker, Python 3, Jinja2 and a Linux environment supported by the upstream build scripts.
+## Source bootstrap
 
 ```sh
 bash scripts/bootstrap.sh
-export TDESKTOP_API_ID="your-api-id"
-export TDESKTOP_API_HASH="your-api-hash"
-bash scripts/build-linux.sh
 ```
 
-Build output is written under `upstream/telegram-desktop/out`.
+Windows PowerShell:
 
-## GitHub Actions build
+```powershell
+.\\scripts\\bootstrap.ps1
+```
 
-1. Add `TDESKTOP_API_ID` and `TDESKTOP_API_HASH` as repository Actions secrets.
-2. Open the repository's Actions tab.
-3. Select **Build NETMES for Linux**.
-4. Choose **Run workflow** on `main`.
-5. Download the `netmes-linux-...` artifact when the run succeeds.
+## Build policy
 
-The workflow is manual so pushes do not repeatedly run a large native build. The workflow has a 90-minute timeout and retains the artifact for 14 days.
+- First verify the upstream baseline build separately.
+- Build NETMES-native components with reproducible, pinned toolchains.
+- Keep upstream and NETMES-owned patches clearly separated.
+- Do not ship the upstream baseline as if it were the finished NETMES product.
+- Do not place Telegram API credentials in NETMES release workflows.
+- Publish only after the NETMES network adapter and client are connected and tested against independent peers.
 
-## Important
-
-A successful build means the NETMES-branded Telegram Desktop client compiled. It does not mean an independent NETMES server, NETMES account system or NETMES network exists yet. See [NETMES-API.md](NETMES-API.md) and [ROADMAP.md](../ROADMAP.md).
+Cross-platform NETMES release builds are a later milestone. See [ROADMAP.md](../ROADMAP.md).

@@ -1,17 +1,12 @@
 # NETMES branding patch
 
-NETMES keeps the official Telegram Desktop source as a pinned submodule and applies a small, deterministic branding patch after checkout.
+NETMES keeps the official Telegram Desktop source as a pinned submodule and applies a small, deterministic identity patch after checkout.
 
 Run:
 
 - Linux/macOS: `python3 scripts/apply-netmes-branding.py`
 - Windows: `py -3 scripts/apply-netmes-branding.py`
 
-The patch changes only:
-- CMake project description and homepage metadata.
-- The About dialog title.
-- About dialog links to the NETMES repository and its licensing notes.
+The current patch changes CMake product metadata and the About dialog identity and repository links. It does not remove required upstream attribution or alter Telegram's protocol/cryptographic code.
 
-It deliberately does not remove Telegram attribution, alter the protocol, change cryptographic code, or rename internal CMake targets. The script fails closed if the expected upstream text is missing or ambiguous. Review the resulting submodule diff before building or distributing.
-
-This is an initial identity patch, not a complete rebrand. Application icons, package identifiers, update channels, executable names and platform-specific bundle metadata still require separate audited changes.
+This is an early identity change, not a complete product adaptation. The next substantial client work is to introduce NETMES service interfaces and replace Telegram-specific account, transport, synchronization, push and update integrations. Package identifiers, icons and platform metadata will be adapted after the independent client runtime exists.

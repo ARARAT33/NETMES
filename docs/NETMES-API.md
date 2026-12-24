@@ -1,52 +1,44 @@
-# NETMES service API — initial contract
+# NETMES protocol interfaces
 
-**Status:** design draft; no production backend is implemented yet.
+**Status:** protocol design draft. No production P2P protocol is implemented yet.
 
-This API is for a future independent NETMES service. It is not the Telegram API and does not connect to Telegram's private servers.
+NETMES is not a Telegram API wrapper. The client must speak NETMES-native protocols over the participant-operated network.
 
-## Principles
+## Protocol domains
 
-- HTTPS only outside local development.
-- Version all public endpoints under `/v1`.
-- Authenticate every private endpoint with short-lived access tokens and revocable device sessions.
-- Use opaque server-generated IDs; never expose sequential database IDs.
-- Paginate message history with stable cursors.
-- Make message submission idempotent with a client-generated idempotency key.
-- Validate content type, payload size, membership and rate limits server-side.
-- Do not log message bodies, passwords, access tokens or encryption keys.
-- Keep attachment transfer separate from message metadata and enforce quotas.
-- Define end-to-end encryption before claiming that message contents are private from the service operator.
-
-## Initial resources
-
-| Resource | Purpose |
+| Domain | Responsibility |
 |---|---|
-| Account | Registration, profile and account state |
-| Device | Sessions, device labels and revocation |
-| Conversation | Direct chats and group membership |
-| Message | Ordered conversation events and delivery state |
-| Attachment | Upload metadata, content hash and access policy |
-| Membership | Roles, permissions, invitations and bans |
-| Event cursor | Incremental sync and reconnect recovery |
+| Identity | User keys, device keys, enrollment, recovery and revocation |
+| Peer | Node identity, capabilities, addresses and connection state |
+| Discovery | DHT records, peer exchange and replaceable bootstrap hints |
+| Messaging | Signed events, conversation membership, ordering and acknowledgements |
+| Groups/channels | Membership proofs, roles, topics, moderation and key rotation |
+| Attachments | Content-addressed encrypted blobs and resumable transfer |
+| Storage | Replication leases, quotas, integrity checks and repair |
+| Websites | Signed manifests, content roots, site names and version history |
+| Gateway | Optional HTTP/DNS bridge to NETMES-native resources |
 
-## Planned endpoint families
+## Design requirements
 
-- `GET /healthz` — process liveness.
-- `GET /readyz` — readiness, including required dependency checks.
-- `POST /v1/accounts` — account registration.
-- `POST /v1/sessions` — authenticate a device.
-- `DELETE /v1/sessions/current` — revoke the current session.
-- `GET /v1/conversations` — list conversations visible to the current account.
-- `POST /v1/conversations` — create a direct or group conversation.
-- `GET /v1/conversations/{conversation_id}/messages` — read a cursor-paginated history.
-- `POST /v1/conversations/{conversation_id}/messages` — submit an idempotent message.
-- `POST /v1/attachments` — begin an attachment upload.
-- `GET /v1/sync?cursor=...` — retrieve events since a cursor.
+- Use maintained, reviewed networking and cryptographic libraries; no custom cryptography.
+- Authenticate peers and bind every protocol message to a cryptographic identity.
+- Separate user identity, device identity, node identity and site-owner identity.
+- Use content hashes for immutable objects and signed manifests for mutable pointers.
+- Make operations idempotent and replay-resistant.
+- Use bounded message sizes, rate limits, resource quotas and backpressure.
+- Use multiple bootstrap peers and DHT/peer exchange; bootstrap nodes must not be authorities.
+- Encrypt private conversation content end-to-end before storing or replicating it.
+- Replicate data across independent operators and provide integrity verification and repair.
+- Define version negotiation and backwards-compatible protocol evolution.
 
-## Message envelope (proposed)
+## Conceptual message event
 
-A message envelope should contain a message ID, conversation ID, sender device ID, client timestamp, server sequence, content type, ciphertext or explicitly marked plaintext payload, attachment references and an idempotency key. The server must validate authorization and envelope size. The server sequence, not a client clock, determines canonical ordering.
+A message event should include a unique event ID, conversation ID, sender user/device identity, membership epoch, logical ordering metadata, event type, encrypted payload, attachment content hashes, signature and protocol version. The protocol must define how peers validate membership, reject replays, reconcile concurrent events and acknowledge delivery without relying on a central message sequence server.
+
+## Website manifest
+
+A site manifest should include site identity, owner public key, version, content root hash, MIME metadata, entry point, publication timestamp, previous manifest reference and owner signature. The content root points to immutable assets that peers can verify and replicate.
 
 ## Not yet specified
 
-Account recovery, multi-device key synchronization, group key rotation, abuse reporting for encrypted content, push delivery, federation, voice/video signaling, retention, legal requests and backup semantics require separate decisions and threat modeling before implementation.
+Exact wire formats, DHT record schemas, group key agreement, message conflict resolution, offline delivery guarantees, retention, private metadata protection, site-name governance, abuse handling and recovery require protocol design, threat modeling and interoperability tests before production.

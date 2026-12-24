@@ -1,50 +1,62 @@
 # NETMES roadmap
 
-This roadmap separates verified bootstrap work from future implementation. A checkbox is marked complete only after the corresponding code and checks exist.
+The destination is a Telegram-derived, fully decentralized messenger plus peer-hosted websites. Milestones are marked complete only when code exists and tests pass.
 
-## Phase 0 — Repository foundation
-- [x] Confirm the NETMES repository and write access.
-- [x] Identify the official Telegram Desktop upstream repository.
-- [x] Record the upstream GPL-3.0 license and OpenSSL exception.
-- [x] Pin the upstream source as a Git submodule.
-- [x] Document architecture boundaries and licensing obligations.
-- [x] Add Linux/macOS and Windows bootstrap scripts.
-- [x] Add CI checks for submodule integrity and project documentation.
-- [x] Add a manual Linux build workflow and protected-secret handling.
-- [ ] Run a clean native Linux build and inspect its artifact.
-- [ ] Verify the upstream build prerequisites and compile a clean baseline.
+## Phase 0 — Repository and source foundation
+- [x] Create the NETMES repository foundation.
+- [x] Pin the official open-source Telegram Desktop client as the initial client-code/UI base.
+- [x] Record upstream licensing and attribution requirements.
+- [x] Add bootstrap scripts and repository integrity checks.
+- [ ] Verify a clean upstream baseline build.
 
-## Phase 1 — NETMES identity and desktop shell
-- [x] Add an initial checked patch for CMake description, homepage and About dialog identity.
-- [ ] Replace remaining application name, package identifiers, icons and platform assets where legally and technically appropriate.
-- [ ] Add NETMES-specific About, version and support information.
-- [ ] Add a NETMES settings section without breaking upstream settings.
-- [ ] Add a separate NETMES configuration profile and data directory.
-- [ ] Add Windows, Linux and macOS build workflows.
+## Phase 1 — Product separation from Telegram
+- [x] Define NETMES as an independent decentralized product, not a Telegram client service.
+- [ ] Inventory Telegram-specific network, account, update, push and media dependencies in the client.
+- [ ] Define clean interfaces for identity, messaging, calls, media, discovery and file transfer.
+- [ ] Add NETMES profile/configuration/data directories and branding.
+- [ ] Replace Telegram login and Telegram API configuration with NETMES identity.
+- [ ] Preserve upstream UI and features while routing them through NETMES adapters.
 
-## Phase 2 — Client quality and communication
-- [ ] Audit login, session, media, file transfer, notification and call flows.
-- [ ] Add regression tests for NETMES-owned changes.
-- [ ] Add accessibility, keyboard navigation and responsive layout improvements.
-- [ ] Add localization infrastructure and Armenian, English and Russian translations.
+## Phase 2 — Participant-operated P2P network
+- [ ] Implement a node runtime for Windows, Linux, macOS and mobile.
+- [ ] Implement peer identity using standard cryptographic libraries.
+- [ ] Implement peer discovery, DHT routing, NAT traversal and relay fallback.
+- [ ] Implement authenticated encrypted peer connections.
+- [ ] Implement message gossip/routing, delivery acknowledgements and offline queues.
+- [ ] Implement distributed storage, content addressing, replication and repair.
+- [ ] Ensure bootstrap peers are replaceable discovery helpers, not central authorities.
+- [ ] Add network health, peer contribution and abuse controls.
 
-## Phase 3 — Independent NETMES network
-- [ ] Specify account identity, registration, authentication and recovery.
-- [ ] Specify message delivery, sync, attachments, groups, channels and presence APIs.
-- [ ] Implement a separately deployable backend and documented API.
-- [ ] Define end-to-end encryption and key lifecycle using reviewed standards and libraries.
-- [ ] Add abuse prevention, rate limits, reporting, blocking and moderation controls.
-- [ ] Add backups, observability, migrations and disaster recovery.
+## Phase 3 — Telegram-level messaging capabilities
+- [ ] One-to-one chats and multi-device sync.
+- [ ] Groups, supergroups, channels, topics and roles.
+- [ ] Text, reactions, edits, deletes, replies, forwards and pinned messages.
+- [ ] Images, video, audio, documents, large files and resumable transfers.
+- [ ] Voice messages, voice/video calls and group calls.
+- [ ] Bots, bot APIs, commands and bot hosting.
+- [ ] Search, contacts, presence, notifications and moderation.
+- [ ] E2E encryption and verifiable device/key changes using reviewed protocols.
 
-## Phase 4 — Release engineering
-- [ ] Reproducible builds and signed release artifacts.
-- [ ] Dependency and license inventory.
-- [ ] Security threat model and independent review.
-- [ ] Installation, update, rollback and data migration tests.
-- [ ] Public release notes and support documentation.
+## Phase 4 — Websites on the same network
+- [ ] Publish static websites to content-addressed storage.
+- [ ] Replicate website content across participant nodes.
+- [ ] Resolve human-readable site names without a mandatory central DNS authority.
+- [ ] Provide browser access through NETMES clients and optional gateways.
+- [ ] Support custom domains as an optional bridge, not a network dependency.
+- [ ] Add versioning, ownership proofs, pinning, takedown/abuse policy and site recovery.
 
-## Non-goals / constraints
-- Do not claim access to Telegram's private server source.
-- Do not silently send NETMES user data to Telegram services.
-- Do not implement custom cryptography.
-- Do not mark features complete based only on mockups or documentation.
+## Phase 5 — Production network and ecosystem
+- [ ] Incentives and transparent resource accounting, if required by product policy.
+- [ ] Node operator controls, quotas and opt-in resource sharing.
+- [ ] Network-wide monitoring without centralizing private content.
+- [ ] Independent security review, load tests and adversarial network simulations.
+- [ ] Signed cross-platform releases, updates and recovery procedures.
+- [ ] Public protocol documentation and developer SDKs.
+
+## Non-negotiable constraints
+- Do not require Telegram accounts, API credentials or Telegram servers in the finished product.
+- Do not make a single NETMES server a permanent authority or single point of failure.
+- Do not claim decentralization while all message delivery or site hosting depends on one operator.
+- Do not invent cryptography; use reviewed standards and maintained libraries.
+- Do not claim features complete based only on design documents or mockups.
+- Preserve all applicable upstream open-source license obligations.

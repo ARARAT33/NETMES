@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply small, deterministic NETMES identity edits to the pinned upstream checkout."""
+"""Apply deterministic NETMES identity edits to the pinned Telegram Desktop source."""
 
 from pathlib import Path
 import sys
@@ -9,28 +9,20 @@ UPSTREAM = ROOT / "upstream" / "telegram-desktop"
 
 REPLACEMENTS = {
     Path("CMakeLists.txt"): [
-        (
-            'DESCRIPTION "Official Telegram Desktop messenger"',
-            'DESCRIPTION "NETMES Messenger based on Telegram Desktop"',
-        ),
-        (
-            'HOMEPAGE_URL "https://desktop.telegram.org"',
-            'HOMEPAGE_URL "https://github.com/ARARAT33/NETMES"',
-        ),
+        ('DESCRIPTION "Official Telegram Desktop messenger"',
+         'DESCRIPTION "NETMES decentralized messenger and website network"'),
+        ('HOMEPAGE_URL "https://desktop.telegram.org"',
+         'HOMEPAGE_URL "https://github.com/ARARAT33/NETMES"'),
     ],
     Path("Telegram/SourceFiles/boxes/about_box.cpp"): [
-        (
-            'https://github.com/telegramdesktop/tdesktop/blob/master/LICENSE',
-            'https://github.com/ARARAT33/NETMES/blob/main/docs/LICENSING.md',
-        ),
-        (
-            '"https://github.com/telegramdesktop/tdesktop"',
-            '"https://github.com/ARARAT33/NETMES"',
-        ),
-        (
-            'box->setTitle(u"Telegram Desktop"_q);',
-            'box->setTitle(u"NETMES Messenger"_q);',
-        ),
+        ('https://github.com/telegramdesktop/tdesktop/blob/master/LICENSE',
+         'https://github.com/ARARAT33/NETMES/blob/main/docs/LICENSING.md'),
+        ('"https://github.com/telegramdesktop/tdesktop"',
+         '"https://github.com/ARARAT33/NETMES"'),
+        ('box->setTitle(u"Telegram Desktop"_q);',
+         'box->setTitle(u"NETMES"_q);'),
+        ('box->setTitle(u"NETMES Messenger"_q);',
+         'box->setTitle(u"NETMES"_q);'),
     ],
 }
 
@@ -64,7 +56,7 @@ def main() -> int:
             path.write_text(content, encoding="utf-8", newline="")
             changed.append(str(relative))
 
-    print("NETMES branding patch applied (or already present).")
+    print("NETMES identity patch applied (or already present).")
     for item in changed:
         print(f"  modified: upstream/telegram-desktop/{item}")
     if not changed:
