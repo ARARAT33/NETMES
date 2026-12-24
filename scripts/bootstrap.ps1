@@ -32,6 +32,14 @@ foreach ($RelativePath in $Required) {
     }
 }
 
+$Python = Get-Command py -ErrorAction SilentlyContinue
+if ($Python) {
+    py -3 scripts/apply-netmes-branding.py
+} else {
+    python scripts/apply-netmes-branding.py
+}
+if ($LASTEXITCODE -ne 0) { throw "NETMES branding patch failed." }
+
 $Revision = git -C $Upstream rev-parse HEAD
-Write-Host "[NETMES] Upstream source ready at $Revision"
+Write-Host "[NETMES] Upstream source ready at $Revision with NETMES branding applied."
 Write-Host "Next: follow upstream/telegram-desktop/docs/building-win.md."
