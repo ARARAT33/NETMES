@@ -1,0 +1,60 @@
+name: NETMES repository checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-integrity:
+    name: Source and project integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out NETMES with upstream source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Verify upstream submodule is initialized
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f .gitmodules
+          test -f upstream/telegram-desktop/README.md
+          test -f upstream/telegram-desktop/LICENSE
+          test -f upstream/telegram-desktop/Telegram/CMakeLists.txt
+          git -C upstream/telegram-desktop rev-parse --verify HEAD
+          git submodule status --recursive
+
+      - name: Verify NETMES project documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s README.md
+          test -s ROADMAP.md
+          test -s docs/ARCHITECTURE.md
+          test -s docs/LICENSING.md
+          grep -q "upstream/telegram-desktop" .gitmodules
+          grep -q "GNU General Public License" docs/LICENSING.md
+
+      - name: Report source revision
+        shell: bash
+        run: |
+          echo "NETMES commit: $(git rev-parse HEAD)"
+          echo "Telegram Desktop commit: $(git -C upstream/telegram-desktop rev-parse HEAD)"
+
+  whitespace:
+    name: Whitespace and patch checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Check tracked text files
+        run: git diff --check
