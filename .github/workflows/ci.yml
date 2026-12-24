@@ -33,6 +33,9 @@ jobs:
           test -f upstream/telegram-desktop/LICENSE
           test -f upstream/telegram-desktop/Telegram/CMakeLists.txt
           git -C upstream/telegram-desktop rev-parse --verify HEAD
+          git -C upstream/telegram-desktop diff --check
+          grep -q 'NETMES Messenger based on Telegram Desktop' upstream/telegram-desktop/CMakeLists.txt
+          grep -q 'NETMES Messenger' upstream/telegram-desktop/Telegram/SourceFiles/boxes/about_box.cpp
           git submodule status --recursive
 
       - name: Verify NETMES project documents
