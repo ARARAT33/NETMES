@@ -19,13 +19,19 @@ NETMES is an independent messenger project built by adapting the open-source Tel
 - Local submodule path: `upstream/telegram-desktop`
 - Upstream license: GNU GPL v3 with OpenSSL exception. See [LICENSE](https://github.com/telegramdesktop/tdesktop/blob/dev/LICENSE).
 
-Initialize the source checkout:
+Initialize the source checkout and apply the initial NETMES identity patch:
 
 ```sh
-git submodule update --init --recursive
+# Linux / macOS
+bash scripts/bootstrap.sh
+
+# Windows PowerShell
+.\\scripts\\bootstrap.ps1
 ```
 
-Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/LICENSING.md](docs/LICENSING.md), and [ROADMAP.md](ROADMAP.md) before making changes.
+The bootstrap script initializes the pinned upstream source and applies a small, checked branding patch. It does not yet produce a binary. Follow the official build guide inside `upstream/telegram-desktop`; a Telegram API ID and hash are required for the Telegram-connected client build. Keep credentials in local configuration or protected CI secrets, never in Git.
+
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/BRANDING.md](docs/BRANDING.md), [docs/NETMES-API.md](docs/NETMES-API.md), [docs/SECURITY-MODEL.md](docs/SECURITY-MODEL.md), [docs/LICENSING.md](docs/LICENSING.md), and [ROADMAP.md](ROADMAP.md) before making changes.
 
 ## Important distinction
 
