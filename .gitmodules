@@ -1,0 +1,4 @@
+[submodule "upstream/telegram-desktop"]
+	path = upstream/telegram-desktop
+	url = https://github.com/telegramdesktop/tdesktop.git
+	branch = dev
