@@ -10,7 +10,8 @@ This roadmap separates verified bootstrap work from future implementation. A che
 - [x] Document architecture boundaries and licensing obligations.
 - [x] Add Linux/macOS and Windows bootstrap scripts.
 - [x] Add CI checks for submodule integrity and project documentation.
-- [ ] Clone and initialize the submodule in a build environment.
+- [x] Add a manual Linux build workflow and protected-secret handling.
+- [ ] Run a clean native Linux build and inspect its artifact.
 - [ ] Verify the upstream build prerequisites and compile a clean baseline.
 
 ## Phase 1 — NETMES identity and desktop shell
