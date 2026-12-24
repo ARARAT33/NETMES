@@ -16,7 +16,7 @@ fi
 
 echo "[NETMES] Initializing official Telegram Desktop source..."
 git submodule sync --recursive
-git submodule update --init --recursive
+git submodule update --init --recursive --depth 1
 
 UPSTREAM="$ROOT/upstream/telegram-desktop"
 for required in README.md LICENSE Telegram/CMakeLists.txt Telegram/build/prepare/linux.sh; do
