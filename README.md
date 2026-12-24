@@ -4,7 +4,7 @@
 
 The product goal is to preserve Telegram's familiar client experience and messaging capabilities while replacing dependence on Telegram's centralized service infrastructure with a participant-operated peer-to-peer network. NETMES also lets participants publish and host websites through that same network.
 
-> **Current status:** repository bootstrap and product architecture are in progress. The pinned Telegram Desktop source is a client-code foundation, not a working NETMES network. The P2P node, distributed storage, website hosting and NETMES messaging protocol still need implementation.
+> **Current status:** the repository now includes an experimental NETMES P2P node prototype (`netmes-node/`) with persisted node identity, TCP/QUIC transports, Kademlia, peer identification, ping and signed public development announcements. This is an initial transport milestone—not a production messenger. Private messaging, durable distributed storage, website hosting and Telegram-client integration remain unimplemented.
 
 ## Product principles
 
@@ -23,6 +23,10 @@ The product goal is to preserve Telegram's familiar client experience and messag
 - License: GNU GPLv3 with the OpenSSL exception; see [LICENSING](docs/LICENSING.md).
 
 The Telegram source is used as the starting client code/UI. Telegram's private server code is not part of this repository and NETMES will implement its own decentralized networking and service protocols. The goal is not to connect NETMES to Telegram's infrastructure.
+
+## First P2P node prototype
+
+The Rust node prototype is in [`netmes-node/`](netmes-node/README.md). It can listen for peer connections, dial repeatable bootstrap addresses, expose a Kademlia behavior and exchange signed public development announcements. See its README for two-node testing instructions and explicit security limitations.
 
 ## Network design
 
