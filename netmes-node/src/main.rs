@@ -12,7 +12,11 @@ use std::{path::PathBuf, time::Duration};
 use tokio::io::{AsyncBufReadExt, BufReader};
 
 #[derive(Debug, Parser)]
-#[command(name = "netmes-node", version, about = "Run a participant-operated NETMES P2P node")]
+#[command(
+    name = "netmes-node",
+    version,
+    about = "Run a participant-operated NETMES P2P node"
+)]
 struct Args {
     /// Local multiaddress to listen on. Use /ip4/0.0.0.0/tcp/0 for an automatically selected port.
     #[arg(long, default_value = "/ip4/0.0.0.0/tcp/0")]
@@ -69,12 +73,12 @@ async fn main() -> Result<()> {
             let local_peer_id = key.public().to_peer_id();
             let store = MemoryStore::new(local_peer_id);
             let kad = kad::Behaviour::new(local_peer_id, store);
-            let identify = identify::Behaviour::new(
-                identify::Config::new("netmes/0.1".to_string(), key.public()),
-            );
-            let ping = ping::Behaviour::new(
-                ping::Config::new().with_interval(Duration::from_secs(15)),
-            );
+            let identify = identify::Behaviour::new(identify::Config::new(
+                "netmes/0.1".to_string(),
+                key.public(),
+            ));
+            let ping =
+                ping::Behaviour::new(ping::Config::new().with_interval(Duration::from_secs(15)));
             Ok(NetmesBehaviour {
                 gossipsub: gossip,
                 kademlia: kad,
@@ -84,13 +88,21 @@ async fn main() -> Result<()> {
         })?
         .build();
 
-    swarm.behaviour_mut().gossipsub.subscribe(&topic)
+    swarm
+        .behaviour_mut()
+        .gossipsub
+        .subscribe(&topic)
         .context("could not subscribe to NETMES topic")?;
-    swarm.listen_on(args.listen).context("could not start listener")?;
+    swarm
+        .listen_on(args.listen)
+        .context("could not start listener")?;
 
     for address in args.bootstrap {
         if let Some(libp2p::multiaddr::Protocol::P2p(bootstrap_peer)) = address.iter().last() {
-            swarm.behaviour_mut().kademlia.add_address(&bootstrap_peer, address.clone());
+            swarm
+                .behaviour_mut()
+                .kademlia
+                .add_address(&bootstrap_peer, address.clone());
         }
         println!("Dialing bootstrap peer: {address}");
         if let Err(error) = swarm.dial(address.clone()) {
@@ -147,7 +159,9 @@ fn publish(
     topic: &gossipsub::IdentTopic,
     payload: &[u8],
 ) -> Result<()> {
-    swarm.behaviour_mut().gossipsub
+    swarm
+        .behaviour_mut()
+        .gossipsub
         .publish(topic.clone(), payload.to_vec())
         .map(|message_id| println!("Published signed announcement: {message_id}"))
         .map_err(|error| anyhow::anyhow!("publish failed: {error}"))
@@ -160,7 +174,9 @@ fn load_or_create_identity(path: &std::path::Path) -> Result<identity::Keypair> 
             .context("stored node identity is invalid");
     }
     let keypair = identity::Keypair::generate_ed25519();
-    let encoded = keypair.to_protobuf_encoding().context("cannot encode node identity")?;
+    let encoded = keypair
+        .to_protobuf_encoding()
+        .context("cannot encode node identity")?;
     std::fs::write(path, encoded).context("cannot persist node identity")?;
     Ok(keypair)
 }
