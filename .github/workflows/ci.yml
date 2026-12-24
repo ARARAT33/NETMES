@@ -21,11 +21,14 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
+      - name: Run cross-platform bootstrap validation
+        shell: bash
+        run: bash scripts/bootstrap.sh
+
       - name: Verify upstream submodule is initialized
         shell: bash
         run: |
           set -euo pipefail
-          test -f .gitmodules
           test -f upstream/telegram-desktop/README.md
           test -f upstream/telegram-desktop/LICENSE
           test -f upstream/telegram-desktop/Telegram/CMakeLists.txt
